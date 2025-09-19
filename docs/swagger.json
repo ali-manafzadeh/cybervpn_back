@@ -1,0 +1,163 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "VPN Configuration API",
+    "description": "API for registering devices and retrieving VPN configurations",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5002/",
+      "description": "Local development server"
+    }
+  ],
+  "paths": {
+    "api/get_config": {
+      "post": {
+        "summary": "Register a device and retrieve VPN configurations",
+        "description": "Registers a device using a unique deviceId and returns available VPN configurations along with introductory messages.",
+        "tags": ["Authentication"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "deviceId": {
+                    "type": "string",
+                    "description": "Unique identifier for the device",
+                    "example": "device-12345"
+                  }
+                },
+                "required": ["deviceId"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Device registered successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "code": {
+                      "type": "integer",
+                      "example": 201
+                    },
+                    "msg": {
+                      "type": "object",
+                      "properties": {
+                        "deviceId": {
+                          "type": "string",
+                          "example": "device-12345"
+                        },
+                        "configList": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "country": {
+                                "type": "string",
+                                "example": "Germany"
+                              },
+                              "configs": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "example": "vless://9455a3a8-bc7b-4577-bef5-7a8757fdda13@69.84.182.90:8880?security=none&encryption=none&host=Suddjsbsj.parspack.com.tr.&type=httpupgrade#%DA%A9%D8%A7%D9%86%D9%81%DB%8C%DA%AF%20%D8%B3%D8%B1%DB%8C%D8%B9%20%D9%88%20%D8%A7%D8%B1%D8%B2%D8%A7%D9%86%20%D9%87%D9%85%D8%B1%D8%A7%D9%87%20%D8%AA%D8%B3%D8%AA%20%F0%9F%87%A9%F0%9F%87%AA%20%40V2ray_persian21"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "DATEjOINED": {
+                          "type": "string",
+                          "format": "date-time",
+                          "example": "2025-09-19T15:31:00.000Z"
+                        },
+                        "INTROMSG": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "question": {
+                                "type": "string",
+                                "example": "How to connect to the VPN?"
+                              },
+                              "answer": {
+                                "type": "string",
+                                "example": "Use an OpenVPN or V2Ray client, import the provided config, and connect to the server."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "code": {
+                      "type": "integer",
+                      "example": 400
+                    },
+                    "msg": {
+                      "type": "string",
+                      "example": "deviceId is required"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "code": {
+                      "type": "integer",
+                      "example": 500
+                    },
+                    "msg": {
+                      "type": "string",
+                      "example": "Internal Server Error"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {}
+  }
+}

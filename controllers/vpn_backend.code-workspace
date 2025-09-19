@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "vpn_backend",
+			"path": ".."
+		},
+		{
+			"name": "routes",
+			"path": "../../voice assistant backend/routes"
+		}
+	],
+	"settings": {}
+}
